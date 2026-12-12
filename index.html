@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Triumph Academy Aftercare | Christian Child-Development Centre | Mokopane, Limpopo</title>
+    <meta name="description" content="Triumph Academy Aftercare in Mokopane, Limpopo. Passionate about God's intention for your child. Afterschool homework assistance, academic support, mentorship, and talent development.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS (via CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Three.js (for the particle swarm animation) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: {
+                            50: '#FDFBF7',
+                            100: '#FAF6ED',
+                            200: '#F5EEDC',
+                            300: '#EADCB9',
+                        },
+                        navy: {
+                            800: '#1B365D',
+                            900: '#0F2342',
+                        },
+                        purple: {
+                            600: '#6B2D82',
+                            700: '#4A154B',
+                            800: '#3D0E3E',
+                        },
+                        gold: {
+                            400: '#E5B842',
+                            500: '#D4AF37',
+                            600: '#B89225',
+                        },
+                        pastel: {
+                            blue: '#E3F2FD',
+                            purple: '#F3E5F5',
+                            yellow: '#FFFDE7',
+                            green: '#E8F5E9',
+                            rose: '#FCE4EC',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Fredoka', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(15, 35, 66, 0.92) 0%, rgba(74, 21, 75, 0.90) 100%);
+        }
+        .particle-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(74, 21, 75, 0.08);
+        }
+        .gallery-item img {
+            transition: transform 0.5s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+    </style>
+</head>
+<body class="bg-cream-50 text-slate-800 font-sans antialiased">
+
+    <!-- TOP ANNOUNCEMENT BAR -->
+    <div class="bg-navy-900 text-cream-100 py-2.5 px-4 text-sm hidden md:block border-b border-gold-500/30">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-6">
+                <span><i class="fa-solid fa-location-dot text-gold-500 mr-2"></i> 61 Mentjies Street, Mokopane, Limpopo, South Africa</span>
+                <span class="border-l border-cream-500/20 pl-6"><i class="fa-solid fa-clock text-gold-500 mr-2"></i> Mon - Fri: 13:00 - 17:30</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="tel:0848141004" class="hover:text-gold-400 transition"><i class="fa-solid fa-phone text-gold-500 mr-1.5"></i> 084 814 1004</a>
+                <a href="tel:0799555046" class="hover:text-gold-400 transition"><i class="fa-solid fa-phone text-gold-500 mr-1.5"></i> 079 955 5046</a>
+                <a href="https://wa.me/27848141004" target="_blank" class="bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1 transition">
+                    <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp Support
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVIGATION HEADER -->
+    <header class="sticky top-0 bg-white/95 backdrop-blur-md shadow-sm z-50 border-b border-cream-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex justify-between items-center">
+            <!-- Brand Logo & Title -->
+            <a href="#" class="flex items-center gap-3">
+                <div class="w-14 h-14 bg-cream-100 rounded-xl p-1 border border-gold-500/30 flex items-center justify-center shadow-inner">
+                    <i class="fa-solid fa-cross text-gold-500 text-xl absolute -translate-y-2"></i>
+                    <i class="fa-solid fa-graduation-cap text-purple-700 text-lg translate-y-2"></i>
+                </div>
+                <div>
+                    <h1 class="font-display font-bold text-lg text-navy-800 tracking-tight leading-tight">
+                        TRIUMPH ACADEMY
+                    </h1>
+                    <p class="text-xs font-bold text-gold-600 uppercase tracking-widest">AFTERCARE CENTRE</p>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden lg:flex items-center gap-7">
+                <a href="#" class="text-navy-800 font-semibold hover:text-purple-700 transition">Home</a>
+                <a href="#about" class="text-slate-600 font-medium hover:text-purple-700 transition">About Us</a>
+                <a href="#services" class="text-slate-600 font-medium hover:text-purple-700 transition">Our Services</a>
+                <a href="#philosophy" class="text-slate-600 font-medium hover:text-purple-700 transition">Our Philosophy</a>
+                <a href="#gallery" class="text-slate-600 font-medium hover:text-purple-700 transition">Gallery</a>
+                <a href="#enrol" class="text-slate-600 font-medium hover:text-purple-700 transition">Enrolment</a>
+                <a href="#contact" class="text-slate-600 font-medium hover:text-purple-700 transition">Contact</a>
+            </nav>
+
+            <!-- Call to Action Button -->
+            <div class="hidden lg:flex items-center gap-3">
+                <a href="#enrol" class="bg-purple-700 hover:bg-purple-800 text-white font-semibold px-5 py-2.5 rounded-full transition shadow-md hover:shadow-lg text-sm">
+                    Enrol Your Child
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" class="lg:hidden text-navy-800 focus:outline-none p-2">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-cream-50 border-t border-cream-200 px-4 py-6 space-y-3">
+            <a href="#" class="block text-navy-800 font-semibold py-2">Home</a>
+            <a href="#about" class="block text-slate-700 font-medium py-2">About Us</a>
+            <a href="#services" class="block text-slate-700 font-medium py-2">Our Services</a>
+            <a href="#philosophy" class="block text-slate-700 font-medium py-2">Our Philosophy</a>
+            <a href="#gallery" class="block text-slate-700 font-medium py-2">Gallery</a>
+            <a href="#enrol" class="block text-slate-700 font-medium py-2">Enrolment</a>
+            <a href="#contact" class="block text-slate-700 font-medium py-2">Contact</a>
+            <div class="pt-4 border-t border-cream-200 flex flex-col gap-3">
+                <a href="#enrol" class="text-center bg-purple-700 hover:bg-purple-800 text-white py-2.5 rounded-full font-semibold">
+                    Enrol Your Child
+                </a>
+                <a href="tel:0848141004" class="text-center border border-navy-800 text-navy-800 py-2.5 rounded-full font-semibold">
+                    Call 084 814 1004
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION with Three.js Particle Swarm Background -->
+    <section class="relative min-h-[85vh] lg:min-h-[90vh] flex items-center overflow-hidden hero-gradient text-white">
+        <!-- Three.js Canvas Container -->
+        <div id="three-particle-swarm" class="particle-container"></div>
+        
+        <!-- Background Overlay Pattern/Photo Blend -->
+        <div class="absolute inset-0 bg-cover bg-center opacity-25 mix-blend-overlay" style="background-image: url('https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=1920&q=80');"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-navy-900/90 via-transparent to-transparent"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Hero Content -->
+            <div class="lg:col-span-7 space-y-6">
+                <div class="inline-flex items-center gap-2 bg-gold-500/20 border border-gold-400/40 px-4 py-2 rounded-full text-gold-300 font-semibold text-xs tracking-wider uppercase">
+                    <i class="fa-solid fa-dove"></i> Christian-Inspired Child Development • Mokopane
+                </div>
+                
+                <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-cream-50">
+                    TRIUMPH ACADEMY <br class="hidden sm:inline">
+                    <span class="text-gold-400">AFTERCARE</span>
+                </h1>
+                
+                <p class="text-lg sm:text-xl text-gold-300 font-display italic font-semibold border-l-4 border-gold-500 pl-4">
+                    "Passionate About God's Intention for Your Child."
+                </p>
+                
+                <p class="text-base sm:text-lg text-cream-100 max-w-xl leading-relaxed">
+                    More than aftercare. A place where young minds grow, confidence is built, talents are discovered, and purpose is nurtured. We support academic excellence, spiritual foundation, and emotional development.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <a href="#enrol" class="bg-gold-500 hover:bg-gold-600 text-navy-900 font-bold px-8 py-4 rounded-full transition text-center shadow-lg hover:shadow-gold-500/20 flex items-center justify-center gap-2">
+                        ENROL YOUR CHILD <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#contact" class="bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold px-8 py-4 rounded-full transition text-center flex items-center justify-center gap-2">
+                        CONTACT US <i class="fa-solid fa-phone"></i>
+                    </a>
+                </div>
+
+                <!-- Small Key Highlights -->
+                <div class="grid grid-cols-3 gap-4 pt-8 border-t border-white/10">
+                    <div>
+                        <p class="text-gold-400 font-display text-2xl font-bold">100%</p>
+                        <p class="text-xs text-cream-200">Caring Tutors & Mentors</p>
+                    </div>
+                    <div>
+                        <p class="text-gold-400 font-display text-2xl font-bold">Primary</p>
+                        <p class="text-xs text-cream-200">Homework & Math Support</p>
+                    </div>
+                    <div>
+                        <p class="text-gold-400 font-display text-2xl font-bold">Faith</p>
+                        <p class="text-xs text-cream-200">Values & Purpose Driven</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Image / Visual Feature -->
+            <div class="lg:col-span-5 relative">
+                <div class="relative rounded-3xl overflow-hidden border-4 border-gold-500/50 shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80" 
+                         alt="Happy South African children learning together at Triumph Academy" 
+                         class="w-full h-[400px] object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-900/80 via-transparent to-transparent flex items-end p-6">
+                        <div class="bg-white/95 text-navy-900 p-4 rounded-2xl flex items-center gap-4 w-full backdrop-blur-sm">
+                            <div class="bg-purple-100 p-3 rounded-xl text-purple-700">
+                                <i class="fa-solid fa-heart text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm">Safe, Nurturing & Encouraging</h4>
+                                <p class="text-xs text-slate-600">Supervised homework, reading & mentorship daily.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT US SECTION -->
+    <section id="about" class="py-20 bg-cream-100 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- About Images Composition -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="relative">
+                        <div class="absolute -top-4 -left-4 w-24 h-24 bg-gold-400 rounded-full opacity-20 -z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=700&q=80" 
+                             alt="Caring educator helping African child with reading and homework" 
+                             class="rounded-2xl shadow-lg border-2 border-white w-full object-cover h-[350px]">
+                    </div>
+                    <div class="bg-purple-700 text-white p-6 rounded-2xl shadow-lg border border-purple-800">
+                        <p class="font-display text-lg italic font-medium">
+                            "Every child is created with a unique purpose and potential. We are here to partner with parents to help them reach that potential."
+                        </p>
+                        <p class="text-gold-400 font-bold text-sm mt-3">— Triumph Academy Leadership</p>
+                    </div>
+                </div>
+
+                <!-- About Text Content -->
+                <div class="lg:col-span-7 space-y-6">
+                    <span class="text-purple-700 font-bold tracking-wider uppercase text-sm block">MORE THAN JUST AFTERCARE</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy-800 leading-tight">
+                        Nurturing Confident, Purpose-Driven Children in Mokopane
+                    </h2>
+                    
+                    <div class="h-1 w-20 bg-gold-500 rounded"></div>
+                    
+                    <p class="text-slate-700 text-lg leading-relaxed">
+                        At <strong class="text-navy-800 font-semibold">Triumph Academy Aftercare</strong>, we believe every child is created with a unique purpose and potential. We are passionate about supporting God's intention for every child by providing an environment where learning, personal growth, confidence and creativity come together.
+                    </p>
+                    
+                    <p class="text-slate-600 leading-relaxed">
+                        Our goal is to help children overcome academic challenges, discover their strengths, develop important life skills, and grow into confident individuals. Located centrally in Mokopane, Limpopo, we offer a safe, warm, and academically stimulating home-away-from-home after school hours.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-full bg-gold-100 flex items-center justify-center text-gold-600 flex-shrink-0">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy-800">Homework & Academic Support</h4>
+                                <p class="text-xs text-slate-600">Supervised study and math tutoring</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center text-purple-700 flex-shrink-0">
+                                <i class="fa-solid fa-heart"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy-800">Christian Mentorship</h4>
+                                <p class="text-xs text-slate-600">Building positive values & faith</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 flex-shrink-0">
+                                <i class="fa-solid fa-palette"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy-800">Talent & Creative Discovery</h4>
+                                <p class="text-xs text-slate-600">Arts, music and outdoor play</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-green-700 flex-shrink-0">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy-800">Secure & Safe Environment</h4>
+                                <p class="text-xs text-slate-600">Monitored premises & caring staff</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- OUR SERVICES SECTION -->
+    <section id="services" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-purple-700 font-bold uppercase tracking-wider text-sm">WHAT WE OFFER</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy-800">Our Services & Development Areas</h2>
+                <div class="h-1 w-20 bg-gold-500 mx-auto"></div>
+                <p class="text-slate-600">Comprehensive support designed to help children thrive academically, spiritually, socially, and emotionally.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Service A -->
+                <div class="service-card bg-cream-50 rounded-2xl overflow-hidden border border-cream-200 shadow-sm transition duration-300 flex flex-col">
+                    <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=500&q=80" alt="Homework Assistance" class="h-44 w-full object-cover">
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center text-blue-700 mb-4 font-bold">A</div>
+                            <h3 class="font-display font-bold text-lg text-navy-800 mb-2">Homework Assistance</h3>
+                            <p class="text-sm text-slate-600">We help children with daily homework, assignments, revision, and preparation for tests and examinations.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service B -->
+                <div class="service-card bg-cream-50 rounded-2xl overflow-hidden border border-cream-200 shadow-sm transition duration-300 flex flex-col">
+                    <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=500&q=80" alt="Academic Support" class="h-44 w-full object-cover">
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center text-purple-700 mb-4 font-bold">B</div>
+                            <h3 class="font-display font-bold text-lg text-navy-800 mb-2">Academic Support</h3>
+                            <p class="text-sm text-slate-600">Identifying individual learning challenges and providing targeted guidance to boost confidence and results.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service C -->
+                <div class="service-card bg-cream-50 rounded-2xl overflow-hidden border border-cream-200 shadow-sm transition duration-300 flex flex-col">
+                    <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=500&q=80" alt="Life Beyond Academics" class="h-44 w-full object-cover">
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="w-10 h-10 bg-gold-100 rounded-xl flex items-center justify-center text-gold-600 mb-4 font-bold">C</div>
+                            <h3 class="font-display font-bold text-lg text-navy-800 mb-2">Life Beyond Academics</h3>
+                            <p class="text-sm text-slate-600">Developing social skills, responsibility, communication, decision-making, and positive Christian values.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service D -->
+                <div class="service-card bg-cream-50 rounded-2xl overflow-hidden border border-cream-200 shadow-sm transition duration-300 flex flex-col">
+                    <img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=500&q=80" alt="Self-Discovery" class="h-44 w-full object-cover">
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center text-green-700 mb-4 font-bold">D</div>
+                            <h3 class="font-display font-bold text-lg text-navy-800 mb-2">Self-Discovery & Confidence</h3>
+                            <p class="text-sm text-slate-600">Encouraging children to understand their unique identity, recognize strengths, and believe in their abilities.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service E -->
+                <div class="service-card bg-cream-50 rounded-2xl overflow-hidden border border-cream-200 shadow-sm transition duration-300 flex flex-col">
+                    <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=500&q=80" alt="Mentorship Programmes" class="h-44 w-full object-cover">
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="w-10 h-10 bg-indigo-100 rounded-xl flex items-center justify-center text-indigo-700 mb-4 font-bold">E</div>
+                            <h3 class="font-display font-bold text-lg text-navy-800 mb-2">Mentorship Programmes</h3>
+                            <p class="text-sm text-slate-600">Providing inspiration, positive role models, and caring guidance to help children make sound life choices.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service F -->
+                <div class="service-card bg-cream-50 rounded-2xl overflow-hidden border border-cream-200 shadow-sm transition duration-300 flex flex-col">
+                    <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=500&q=80" alt="Talent Discovery" class="h-44 w-full object-cover">
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="w-10 h-10 bg-pink-100 rounded-xl flex items-center justify-center text-pink-700 mb-4 font-bold">F</div>
+                            <h3 class="font-display font-bold text-lg text-navy-800 mb-2">Talent Discovery & Development</h3>
+                            <p class="text-sm text-slate-600">Exploring interests and creative talents through arts, music, crafts, and interactive expression.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service G -->
+                <div class="service-card bg-cream-50 rounded-2xl overflow-hidden border border-cream-200 shadow-sm transition duration-300 flex flex-col">
+                    <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=500&q=80" alt="Educational Outings" class="h-44 w-full object-cover">
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="w-10 h-10 bg-amber-100 rounded-xl flex items-center justify-center text-amber-700 mb-4 font-bold">G</div>
+                            <h3 class="font-display font-bold text-lg text-navy-800 mb-2">Educational Outings</h3>
+                            <p class="text-sm text-slate-600">Meaningful excursions that stimulate curiosity, learning outside the classroom, and social joy.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service H -->
+                <div class="service-card bg-cream-50 rounded-2xl overflow-hidden border border-cream-200 shadow-sm transition duration-300 flex flex-col">
+                    <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=500&q=80" alt="Constructive Fun" class="h-44 w-full object-cover">
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="w-10 h-10 bg-teal-100 rounded-xl flex items-center justify-center text-teal-700 mb-4 font-bold">H</div>
+                            <h3 class="font-display font-bold text-lg text-navy-800 mb-2">Constructive Fun & Play</h3>
+                            <p class="text-sm text-slate-600">Encouraging enjoyable, creative activities promoting teamwork, imagination, and personal development.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- OUR PHILOSOPHY SECTION -->
+    <section id="philosophy" class="py-20 bg-purple-700 text-white relative">
+        <div class="absolute inset-0 bg-cover bg-center opacity-10 mix-blend-overlay" style="background-image: url('https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=1920&q=80');"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-gold-400 font-bold uppercase tracking-wider text-sm">FOUNDATION & VALUES</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold">"Every Child Has a Purpose. Every Child Has Potential."</h2>
+                <div class="h-1 w-20 bg-gold-400 mx-auto"></div>
+                <p class="text-purple-100">Our values guide everything we do, inspiring children to live, learn, and grow as God intended.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Value 1 -->
+                <div class="bg-purple-800/60 backdrop-blur-sm border border-purple-600/50 p-8 rounded-2xl">
+                    <div class="w-12 h-12 bg-gold-500 text-navy-900 rounded-full flex items-center justify-center mb-6 text-xl">
+                        <i class="fa-solid fa-cross"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-gold-400 mb-2">Faith & Positive Values</h3>
+                    <p class="text-purple-100 text-sm leading-relaxed">
+                        Nurturing spiritual awareness, integrity, kindness, prayer, and Christian principles that anchor life choices.
+                    </p>
+                </div>
+
+                <!-- Value 2 -->
+                <div class="bg-purple-800/60 backdrop-blur-sm border border-purple-600/50 p-8 rounded-2xl">
+                    <div class="w-12 h-12 bg-gold-500 text-navy-900 rounded-full flex items-center justify-center mb-6 text-xl">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-gold-400 mb-2">Academic Excellence</h3>
+                    <p class="text-purple-100 text-sm leading-relaxed">
+                        Fostering discipline, consistency, critical thinking, and overcoming learning obstacles with professional support.
+                    </p>
+                </div>
+
+                <!-- Value 3 -->
+                <div class="bg-purple-800/60 backdrop-blur-sm border border-purple-600/50 p-8 rounded-2xl">
+                    <div class="w-12 h-12 bg-gold-500 text-navy-900 rounded-full flex items-center justify-center mb-6 text-xl">
+                        <i class="fa-solid fa-child-reaching"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-gold-400 mb-2">Confidence & Self-Belief</h3>
+                    <p class="text-purple-100 text-sm leading-relaxed">
+                        Empowering children to believe in their God-given identity, voice, and unique capability to succeed.
+                    </p>
+                </div>
+
+                <!-- Value 4 -->
+                <div class="bg-purple-800/60 backdrop-blur-sm border border-purple-600/50 p-8 rounded-2xl">
+                    <div class="w-12 h-12 bg-gold-500 text-navy-900 rounded-full flex items-center justify-center mb-6 text-xl">
+                        <i class="fa-solid fa-palette"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-gold-400 mb-2">Creativity & Talent</h3>
+                    <p class="text-purple-100 text-sm leading-relaxed">
+                        Unlocking individual talents in music, arts, public speaking, leadership, and imaginative discovery.
+                    </p>
+                </div>
+
+                <!-- Value 5 -->
+                <div class="bg-purple-800/60 backdrop-blur-sm border border-purple-600/50 p-8 rounded-2xl">
+                    <div class="w-12 h-12 bg-gold-500 text-navy-900 rounded-full flex items-center justify-center mb-6 text-xl">
+                        <i class="fa-solid fa-hands-holding-child"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-gold-400 mb-2">Respect & Responsibility</h3>
+                    <p class="text-purple-100 text-sm leading-relaxed">
+                        Encouraging children to respect elders, peers, and themselves, taking personal ownership of their growth.
+                    </p>
+                </div>
+
+                <!-- Value 6 -->
+                <div class="bg-purple-800/60 backdrop-blur-sm border border-purple-600/50 p-8 rounded-2xl">
+                    <div class="w-12 h-12 bg-gold-500 text-navy-900 rounded-full flex items-center justify-center mb-6 text-xl">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-gold-400 mb-2">Love, Care & Mentorship</h3>
+                    <p class="text-purple-100 text-sm leading-relaxed">
+                        Providing patient, affectionate attention, celebrating small victories, and ensuring no child feels left behind.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE TRIUMPH ACADEMY -->
+    <section class="py-20 bg-cream-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="text-purple-700 font-bold uppercase tracking-wider text-sm">WHY PARENTS TRUST US</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy-800">
+                        Why Triumph Academy is the Right Choice for Your Child
+                    </h2>
+                    <div class="h-1 w-20 bg-gold-500"></div>
+                    
+                    <p class="text-slate-600">
+                        We understand the demands facing working parents in Mokopane. That’s why we provide comprehensive aftercare services that give you peace of mind while fostering your child’s academic and personal growth.
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 p-4 bg-white rounded-xl border border-cream-200">
+                            <span class="text-gold-500 text-xl pt-1"><i class="fa-solid fa-circle-check"></i></span>
+                            <div>
+                                <h4 class="font-bold text-navy-800">A caring and supportive environment</h4>
+                                <p class="text-sm text-slate-600">Warm, family-like atmosphere where every child feels loved and safe.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 bg-white rounded-xl border border-cream-200">
+                            <span class="text-purple-700 text-xl pt-1"><i class="fa-solid fa-circle-check"></i></span>
+                            <div>
+                                <h4 class="font-bold text-navy-800">Individual attention to learning challenges</h4>
+                                <p class="text-sm text-slate-600">We don’t just supervise; we tutor and guide based on your child's specific needs.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 bg-white rounded-xl border border-cream-200">
+                            <span class="text-blue-600 text-xl pt-1"><i class="fa-solid fa-circle-check"></i></span>
+                            <div>
+                                <h4 class="font-bold text-navy-800">Holistic child development</h4>
+                                <p class="text-sm text-slate-600">Nurturing faith, emotional intelligence, talent, and life skills.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 bg-white rounded-xl border border-cream-200">
+                            <span class="text-green-600 text-xl pt-1"><i class="fa-solid fa-circle-check"></i></span>
+                            <div>
+                                <h4 class="font-bold text-navy-800">Positive mentorship & guidance</h4>
+                                <p class="text-sm text-slate-600">Inspiring role models guiding your child into their unique purpose.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80" 
+                             alt="South African children participating in group educational activities outdoors" 
+                             class="rounded-3xl shadow-xl w-full object-cover h-[450px] border-4 border-white">
+                        <div class="absolute -bottom-6 -right-6 bg-gold-400 text-navy-900 p-6 rounded-2xl shadow-lg border border-gold-500 max-w-xs hidden sm:block">
+                            <p class="font-display text-lg font-bold">Safe Transportation & Supervised Outings</p>
+                            <p class="text-xs mt-1 text-navy-950 opacity-90">Located at 61 Mentjies Street, Mokopane.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section id="gallery" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <span class="text-purple-700 font-bold uppercase tracking-wider text-sm">LIFE AT TRIUMPH ACADEMY</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy-800 mt-2">Our Photo Gallery</h2>
+                    <div class="h-1 w-20 bg-gold-500 mt-3"></div>
+                </div>
+                
+                <!-- Category Filters -->
+                <div class="flex flex-wrap gap-2 mt-6 md:mt-0" id="gallery-filters">
+                    <button data-filter="all" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-purple-700 text-white transition">All Photos</button>
+                    <button data-filter="learning" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-cream-100 text-slate-700 hover:bg-cream-200 transition">Learning & Homework</button>
+                    <button data-filter="mentorship" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-cream-100 text-slate-700 hover:bg-cream-200 transition">Mentorship</button>
+                    <button data-filter="creative" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-cream-100 text-slate-700 hover:bg-cream-200 transition">Creative Activities</button>
+                    <button data-filter="outdoor" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-cream-100 text-slate-700 hover:bg-cream-200 transition">Outdoor Adventures</button>
+                    <button data-filter="group" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-cream-100 text-slate-700 hover:bg-cream-200 transition">Group Activities</button>
+                    <button data-filter="development" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-cream-100 text-slate-700 hover:bg-cream-200 transition">Personal Development</button>
+                </div>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery-grid">
+                <!-- Item 1 -->
+                <div class="gallery-item overflow-hidden rounded-2xl relative group shadow-sm" data-category="learning">
+                    <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=600&q=80" alt="Supervised Homework Assistance" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div>
+                            <span class="bg-gold-500 text-navy-900 text-xs px-2 py-1 rounded font-bold uppercase">Learning & Homework</span>
+                            <h4 class="text-white font-bold text-lg mt-1">Daily Homework & Guided Study</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="gallery-item overflow-hidden rounded-2xl relative group shadow-sm" data-category="mentorship">
+                    <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=600&q=80" alt="Caring tutor with child" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div>
+                            <span class="bg-gold-500 text-navy-900 text-xs px-2 py-1 rounded font-bold uppercase">Mentorship</span>
+                            <h4 class="text-white font-bold text-lg mt-1">One-on-One Support & Guidance</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="gallery-item overflow-hidden rounded-2xl relative group shadow-sm" data-category="creative">
+                    <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&q=80" alt="Children doing arts and crafts" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div>
+                            <span class="bg-gold-500 text-navy-900 text-xs px-2 py-1 rounded font-bold uppercase">Creative Activities</span>
+                            <h4 class="text-white font-bold text-lg mt-1">Arts, Crafts & Talent Discovery</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="gallery-item overflow-hidden rounded-2xl relative group shadow-sm" data-category="outdoor">
+                    <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=600&q=80" alt="Outdoor physical activities" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div>
+                            <span class="bg-gold-500 text-navy-900 text-xs px-2 py-1 rounded font-bold uppercase">Outdoor Adventures</span>
+                            <h4 class="text-white font-bold text-lg mt-1">Supervised Outdoor Play & Sports</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="gallery-item overflow-hidden rounded-2xl relative group shadow-sm" data-category="group">
+                    <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=600&q=80" alt="Group activities and teamwork" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div>
+                            <span class="bg-gold-500 text-navy-900 text-xs px-2 py-1 rounded font-bold uppercase">Group Activities</span>
+                            <h4 class="text-white font-bold text-lg mt-1">Team Building & Collaborative Learning</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="gallery-item overflow-hidden rounded-2xl relative group shadow-sm" data-category="development">
+                    <img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=600&q=80" alt="Personal development circle" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div>
+                            <span class="bg-gold-500 text-navy-900 text-xs px-2 py-1 rounded font-bold uppercase">Personal Development</span>
+                            <h4 class="text-white font-bold text-lg mt-1">Character Building & Values</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Owner Image Upload Tool (Client request: Easy-to-edit gallery) -->
+            <div class="mt-12 p-6 bg-cream-100 rounded-2xl border border-cream-200 text-center max-w-xl mx-auto">
+                <h4 class="font-display font-bold text-navy-800 text-base mb-2">Business Owner Photo Quick-Upload</h4>
+                <p class="text-xs text-slate-600 mb-4">Add new moments to the gallery instantly from your phone or desktop:</p>
+                <div class="flex flex-col sm:flex-row gap-3 justify-center items-center">
+                    <select id="upload-category" class="px-3 py-2 text-xs rounded-lg border border-cream-300 text-slate-700 bg-white">
+                        <option value="learning">Learning & Homework</option>
+                        <option value="mentorship">Mentorship</option>
+                        <option value="creative">Creative Activities</option>
+                        <option value="outdoor">Outdoor Adventures</option>
+                        <option value="group">Group Activities</option>
+                        <option value="development">Personal Development</option>
+                    </select>
+                    <label class="bg-purple-700 hover:bg-purple-800 text-white font-bold text-xs px-4 py-2 rounded-lg cursor-pointer transition">
+                        Choose Photo
+                        <input type="file" id="photo-upload-input" accept="image/*" class="hidden">
+                    </label>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ENROLMENT SECTION -->
+    <section id="enrol" class="py-20 bg-cream-100">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-cream-200">
+                <div class="bg-purple-700 text-white p-8 sm:p-12 text-center relative">
+                    <div class="absolute top-4 left-4 text-gold-400 opacity-20 text-4xl">
+                        <i class="fa-solid fa-quote-left"></i>
+                    </div>
+                    <span class="text-gold-400 font-bold uppercase tracking-wider text-xs">ENROL FOR 2026 / 2027</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold mt-2">Give Your Child a Place to Grow, Learn and Triumph!</h2>
+                    <p class="text-purple-100 text-sm mt-3 max-w-xl mx-auto">
+                        Join a community that believes in your child's potential and is committed to helping them become the best version of themselves.
+                    </p>
+                </div>
+
+                <form id="enrolment-form" class="p-8 sm:p-12 space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-navy-800 tracking-wider mb-2">Parent / Guardian Name *</label>
+                            <input type="text" id="parent-name" required placeholder="e.g. Lerato Mokwena" 
+                                class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-purple-600 focus:border-purple-600 outline-none text-sm transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-navy-800 tracking-wider mb-2">Parent's Contact Number *</label>
+                            <input type="tel" id="parent-phone" required placeholder="e.g. 084 814 1004" 
+                                class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-purple-600 focus:border-purple-600 outline-none text-sm transition">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                        <div class="sm:col-span-1">
+                            <label class="block text-xs font-bold uppercase text-navy-800 tracking-wider mb-2">Child's Name *</label>
+                            <input type="text" id="child-name" required placeholder="e.g. Thabo" 
+                                class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-purple-600 focus:border-purple-600 outline-none text-sm transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-navy-800 tracking-wider mb-2">Child's Age *</label>
+                            <input type="number" id="child-age" required min="4" max="18" placeholder="e.g. 8" 
+                                class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-purple-600 focus:border-purple-600 outline-none text-sm transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-navy-800 tracking-wider mb-2">Grade *</label>
+                            <select id="child-grade" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-purple-600 focus:border-purple-600 outline-none text-sm transition bg-white">
+                                <option value="">Select Grade</option>
+                                <option value="Grade R">Grade R</option>
+                                <option value="Grade 1">Grade 1</option>
+                                <option value="Grade 2">Grade 2</option>
+                                <option value="Grade 3">Grade 3</option>
+                                <option value="Grade 4">Grade 4</option>
+                                <option value="Grade 5">Grade 5</option>
+                                <option value="Grade 6">Grade 6</option>
+                                <option value="Grade 7">Grade 7</option>
+                                <option value="High School">High School (Grade 8+)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-navy-800 tracking-wider mb-2">Preferred Contact Method *</label>
+                        <div class="flex gap-4">
+                            <label class="flex items-center gap-2 cursor-pointer text-sm text-slate-700">
+                                <input type="radio" name="contact-method" value="WhatsApp" checked class="text-purple-600 focus:ring-purple-600">
+                                WhatsApp
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer text-sm text-slate-700">
+                                <input type="radio" name="contact-method" value="Phone Call" class="text-purple-600 focus:ring-purple-600">
+                                Phone Call
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-navy-800 tracking-wider mb-2">Message / Special Learning Needs (Optional)</label>
+                        <textarea id="enrol-message" rows="3" placeholder="Tell us about your child's needs, strengths or any challenges they might have..." 
+                            class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-purple-600 focus:border-purple-600 outline-none text-sm transition"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gold-500 hover:bg-gold-600 text-navy-900 font-bold py-4 rounded-xl transition shadow-md hover:shadow-lg flex items-center justify-center gap-2 text-base">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> SUBMIT ENROLMENT ENQUIRY VIA WHATSAPP
+                    </button>
+                    <p class="text-center text-xs text-slate-500">
+                        * Click to submit directly via WhatsApp message to the aftercare coordinators.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT US SECTION -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max
+
